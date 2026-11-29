@@ -2,6 +2,18 @@
 
 **A desktop browser automation companion for streamlined GGE gameplay.**
 
+<div align="center">
+
+# JOIN THE SERVER
+
+## DOWNLOAD GGE BOT FOR FREE
+
+[![Download GGE Bot Free](https://img.shields.io/badge/DOWNLOAD%20GGE%20BOT-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
+
+Get the bot, setup help, updates, and community support.
+
+</div>
+
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 [![Community](https://img.shields.io/badge/Community-Welcome-1F8B4C)](https://discord.gg/SxeAbw4tG)
 
@@ -30,9 +42,13 @@ GGE Bot helps manage repetitive browser-game routines through a desktop control 
 
 ## Join the Community
 
-Get updates, share feedback, request help, and talk with other players in our Discord server:
+Download GGE Bot for free and get updates, setup help, feature support, and community access:
 
-**[Join GGE Bot Discord](https://discord.gg/SxeAbw4tG)**
+<div align="center">
+
+# [Join Discord - Download GGE Bot Free](https://discord.gg/SxeAbw4tG)
+
+</div>
 
 ## Responsible Use
 
