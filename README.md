@@ -10,7 +10,7 @@
 
 ## DOWNLOAD ENTHRALLED BOT AIO FOR FREE
 
-[![Download EnthralledBot AIO Free](https://img.shields.io/badge/DOWNLOAD%20ENTHRALLED-BOT-AIO-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
+[![Download EnthralledBot AIO Free](https://img.shields.io/badge/DOWNLOAD_ENTHRALLED_BOT_AIO-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 
 Get the bot, setup help, updates, and community support.
 
