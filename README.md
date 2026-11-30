@@ -23,8 +23,6 @@ EnthralledBot AIO helps manage repetitive browser-game routines through a deskto
 
 **[Open the EnthralledBot AIO promotion page](index.html)**
 
-> This repository contains public-facing promotion and community material only. It does not contain EnthralledBot AIO source code or private configuration.
-
 ## Highlights
 
 - Multi-profile desktop control
