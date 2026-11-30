@@ -10,7 +10,7 @@ Our community should be helpful, respectful, and secure.
 - Credit original ideas and shared work
 - Protect other users' privacy
 - Follow server moderators and Discord rules
-- Keep discussions focused on GGE Bot, GGE, and community support
+- Keep discussions focused on EnthralledBot AIO, GGE, and community support
 
 ## Unacceptable Behavior
 
@@ -24,7 +24,7 @@ Our community should be helpful, respectful, and secure.
 
 ## Responsible Use
 
-Use GGE Bot only in ways allowed by the game and applicable rules. Do not ask others to reveal credentials or bypass account protection.
+Use EnthralledBot AIO only in ways allowed by the game and applicable rules. Do not ask others to reveal credentials or bypass account protection.
 
 ## Reporting
 

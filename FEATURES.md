@@ -1,6 +1,6 @@
-# GGE Bot Features
+# EnthralledBot AIO Features
 
-GGE Bot is a browser automation and quality-of-life companion with a desktop interface for organizing repetitive game tasks.
+EnthralledBot AIO is a browser automation and quality-of-life companion with a desktop interface for organizing repetitive game tasks.
 
 ## Profile Control
 
@@ -47,7 +47,7 @@ GGE Bot is a browser automation and quality-of-life companion with a desktop int
 
 Feature availability can change as the game interface and rules change. Join the community for current setup guidance and announcements:
 
-**[Join GGE Bot Discord](https://discord.gg/SxeAbw4tG)**
+**[Join EnthralledBot AIO Discord](https://discord.gg/SxeAbw4tG)**
 
 ## Responsible Automation
 

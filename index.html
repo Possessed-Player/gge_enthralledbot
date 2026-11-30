@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="EnthralledBot AIO is a desktop browser automation companion for streamlined GGE gameplay."
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <title>EnthralledBot AIO - Desktop Automation Companion</title>
+    <style>
+      :root {
+        --page: #070a14;
+        --panel: rgba(18, 24, 46, 0.78);
+        --panel-strong: #11182f;
+        --text: #f4f7ff;
+        --muted: #aab4d1;
+        --line: rgba(166, 180, 229, 0.16);
+        --accent: #8b7cff;
+        --accent-strong: #6657df;
+        --accent-soft: #c4bbff;
+        --gold: #ffc866;
+        --green: #63d89a;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 18% 12%, rgba(102, 87, 223, 0.22), transparent 26rem),
+          radial-gradient(circle at 82% 28%, rgba(44, 164, 190, 0.12), transparent 22rem),
+          linear-gradient(180deg, #0a0f20 0%, var(--page) 56%, #090d19 100%);
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.6;
+      }
+
+      body::before {
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 78%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(196, 187, 255, 0.32);
+        border-radius: 12px;
+        color: white;
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        box-shadow: 0 10px 30px rgba(102, 87, 223, 0.28);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .nav-links a {
+        transition: color 160ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+        gap: 56px;
+        align-items: center;
+        min-height: 640px;
+        padding: 72px 0 82px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+        padding: 7px 12px;
+        border: 1px solid rgba(196, 187, 255, 0.22);
+        border-radius: 999px;
+        color: var(--accent-soft);
+        background: rgba(102, 87, 223, 0.1);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 16px rgba(99, 216, 154, 0.8);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 22px;
+        font-size: clamp(3.2rem, 7vw, 5.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+      }
+
+      .accent-text {
+        color: var(--accent-soft);
+      }
+
+      .hero-copy {
+        max-width: 640px;
+        margin-bottom: 32px;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2vw, 1.24rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 19px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        font-weight: 850;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: white;
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        box-shadow: 0 16px 38px rgba(102, 87, 223, 0.32);
+      }
+
+      .button-secondary {
+        border-color: var(--line);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .button-secondary:hover {
+        border-color: rgba(196, 187, 255, 0.36);
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 430px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background:
+          linear-gradient(145deg, rgba(24, 31, 61, 0.96), rgba(10, 15, 33, 0.96));
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card::after {
+        position: absolute;
+        right: -90px;
+        bottom: -110px;
+        width: 260px;
+        height: 260px;
+        content: "";
+        border-radius: 50%;
+        background: rgba(102, 87, 223, 0.22);
+        filter: blur(18px);
+      }
+
+      .window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 54px;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .window-dots {
+        display: flex;
+        gap: 7px;
+      }
+
+      .window-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      .window-status {
+        color: var(--green);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .profile-grid {
+        display: grid;
+        gap: 12px;
+        padding: 18px;
+      }
+
+      .profile-row {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        min-height: 76px;
+        padding: 12px;
+        border: 1px solid rgba(166, 180, 229, 0.1);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .profile-avatar {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--accent-soft);
+        background: rgba(139, 124, 255, 0.12);
+        font-size: 0.82rem;
+        font-weight: 900;
+      }
+
+      .profile-name {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .profile-task {
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .profile-state {
+        color: var(--green);
+        font-size: 0.72rem;
+        font-weight: 850;
+      }
+
+      .section {
+        padding: 92px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 28px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 0;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.045em;
+      }
+
+      .section-heading p {
+        max-width: 440px;
+        margin-bottom: 4px;
+        color: var(--muted);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .feature-card {
+        min-height: 238px;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--panel);
+        box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+        backdrop-filter: blur(12px);
+      }
+
+      .feature-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 46px;
+        place-items: center;
+        border: 1px solid rgba(196, 187, 255, 0.18);
+        border-radius: 13px;
+        color: var(--accent-soft);
+        background: rgba(139, 124, 255, 0.1);
+        font-size: 1.2rem;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 8px;
+        font-size: 1.12rem;
+      }
+
+      .feature-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .routine-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--panel);
+      }
+
+      .routine {
+        min-height: 156px;
+        padding: 24px;
+        border-right: 1px solid var(--line);
+      }
+
+      .routine:last-child {
+        border-right: 0;
+      }
+
+      .routine-index {
+        display: block;
+        margin-bottom: 30px;
+        color: var(--gold);
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+      }
+
+      .routine strong {
+        display: block;
+        font-size: 1rem;
+      }
+
+      .routine span:last-child {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .responsible {
+        display: grid;
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 52px;
+        align-items: start;
+        padding: 38px;
+        border: 1px solid rgba(255, 200, 102, 0.19);
+        border-radius: 24px;
+        background:
+          linear-gradient(135deg, rgba(255, 200, 102, 0.08), transparent 48%),
+          var(--panel);
+      }
+
+      .responsible h2 {
+        margin-bottom: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      .responsible p {
+        margin-bottom: 12px;
+        color: var(--muted);
+      }
+
+      .responsible p:last-child {
+        margin-bottom: 0;
+      }
+
+      .cta {
+        margin: 28px 0 76px;
+        padding: 64px 40px;
+        border: 1px solid rgba(196, 187, 255, 0.24);
+        border-radius: 28px;
+        text-align: center;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(139, 124, 255, 0.24), transparent 17rem),
+          linear-gradient(135deg, rgba(24, 31, 61, 0.96), rgba(11, 16, 34, 0.96));
+      }
+
+      .cta h2 {
+        margin-bottom: 12px;
+        font-size: clamp(2.2rem, 5vw, 4.2rem);
+        line-height: 1;
+        letter-spacing: -0.055em;
+      }
+
+      .cta p {
+        max-width: 620px;
+        margin: 0 auto 26px;
+        color: var(--muted);
+      }
+
+      .cta .actions {
+        justify-content: center;
+      }
+
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 90px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+
+        .hero-card {
+          min-height: 380px;
+        }
+
+        .features {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .routine-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .routine:nth-child(2) {
+          border-right: 0;
+        }
+
+        .routine:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .responsible {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          width: min(100% - 28px, 1120px);
+        }
+
+        .nav {
+          min-height: 68px;
+        }
+
+        .nav-links a:not(:last-child) {
+          display: none;
+        }
+
+        .hero {
+          gap: 36px;
+          padding: 48px 0 58px;
+        }
+
+        h1 {
+          font-size: clamp(3rem, 16vw, 4.5rem);
+        }
+
+        .hero-card {
+          min-height: 350px;
+        }
+
+        .section {
+          padding: 58px 0;
+        }
+
+        .section-heading {
+          display: block;
+        }
+
+        .section-heading p {
+          margin-top: 14px;
+        }
+
+        .features,
+        .routine-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-card {
+          min-height: 210px;
+        }
+
+        .feature-icon {
+          margin-bottom: 30px;
+        }
+
+        .routine {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .routine:nth-child(3) {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .routine:last-child {
+          border-bottom: 0;
+        }
+
+        .responsible,
+        .cta {
+          padding: 28px 22px;
+        }
+
+        footer {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          padding: 22px 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="EnthralledBot AIO home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M7 5.5L12 3L17 5.5V10.5L12 13L7 10.5V5.5Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 13V21M7 16L12 13L17 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          EnthralledBot AIO
+        </a>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#automation">Automation</a>
+          <a href="FEATURES.md">Details</a>
+          <a href="https://discord.gg/SxeAbw4tG">Discord</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Desktop companion
+          </div>
+          <h1 id="hero-title">
+            Keep strategy.<br />
+            <span class="accent-text">Reduce repetition.</span>
+          </h1>
+          <p class="hero-copy">
+            EnthralledBot AIO organizes repetitive browser-game routines through a clear
+            desktop interface, configurable automation, profile controls, and
+            timely notifications.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://discord.gg/SxeAbw4tG">
+              Join Discord
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="button button-secondary" href="FEATURES.md">View features</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="EnthralledBot AIO profile control preview">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="window-status">3 profiles active</span>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-row">
+              <span class="profile-avatar">01</span>
+              <span>
+                <span class="profile-name">Main Castle</span>
+                <span class="profile-task">Daily routines</span>
+              </span>
+              <span class="profile-state">RUNNING</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-avatar">02</span>
+              <span>
+                <span class="profile-name">Silver Ridge</span>
+                <span class="profile-task">Target automation</span>
+              </span>
+              <span class="profile-state">RUNNING</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-avatar">03</span>
+              <span>
+                <span class="profile-name">Northern Keep</span>
+                <span class="profile-task">Castle management</span>
+              </span>
+              <span class="profile-state">READY</span>
+            </div>
+            <div class="profile-row">
+              <span class="profile-avatar">04</span>
+              <span>
+                <span class="profile-name">Events</span>
+                <span class="profile-task">Reward routines</span>
+              </span>
+              <span class="profile-state">PAUSED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <h2 id="features-title">Built for repetitive work.</h2>
+          <p>
+            Bring routine actions into one desktop interface and keep them
+            visible, configurable, and easy to control.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">P</div>
+            <h3>Profile control</h3>
+            <p>
+              Manage multiple game profiles, start or stop automation, and
+              review status from one place.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">A</div>
+            <h3>Attack automation</h3>
+            <p>
+              Configure targets, army preferences, filtering, and active
+              routines to match your setup.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">C</div>
+            <h3>Castle routines</h3>
+            <p>
+              Monitor building, research, training, mining, rewards, quests,
+              and supported daily tasks.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">T</div>
+            <h3>Target filtering</h3>
+            <p>
+              Narrow attack targets by castle or unit name and choose preferred
+              soldier selections.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">N</div>
+            <h3>Notifications</h3>
+            <p>
+              Send configurable Discord or Telegram updates for victories,
+              defeats, storage, and battle resources.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">H</div>
+            <h3>Status visibility</h3>
+            <p>
+              Use an on-screen HUD and activity logs to see what is running
+              without burying menus in the interface.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell section" id="automation" aria-labelledby="automation-title">
+        <div class="section-heading">
+          <h2 id="automation-title">One routine at a time.</h2>
+          <p>
+            Keep supported tasks organized and easy to pause, resume, or stop
+            as game interfaces and rules change.
+          </p>
+        </div>
+
+        <div class="routine-strip">
+          <div class="routine">
+            <span class="routine-index">01 / DAILY</span>
+            <strong>Collect rewards</strong>
+            <span>Daily and alliance tasks</span>
+          </div>
+          <div class="routine">
+            <span class="routine-index">02 / CASTLE</span>
+            <strong>Review activity</strong>
+            <span>Building and research</span>
+          </div>
+          <div class="routine">
+            <span class="routine-index">03 / ARMY</span>
+            <strong>Configure targets</strong>
+            <span>Names and soldier choices</span>
+          </div>
+          <div class="routine">
+            <span class="routine-index">04 / ALERTS</span>
+            <strong>Stay informed</strong>
+            <span>Discord or Telegram status</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell section" aria-labelledby="responsible-title">
+        <div class="responsible">
+          <h2 id="responsible-title">Responsible use matters.</h2>
+          <div>
+            <p>
+              Use EnthralledBot AIO only where automation is allowed by the game's Terms
+              of Service, server rules, and applicable local rules.
+            </p>
+            <p>
+              Never share account passwords, browser profile data, session
+              cookies, Discord or Telegram tokens, payment information, or
+              notification webhooks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="shell cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">Join the EnthralledBot AIO community.</h2>
+        <p>
+          Get setup help, feature updates, and support, or explore the public
+          documentation.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="https://discord.gg/SxeAbw4tG">
+            Download &amp; join Discord
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary" href="FAQ.md">Read the FAQ</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <span>EnthralledBot AIO - Desktop browser automation companion</span>
+      <div class="footer-links">
+        <a href="SUPPORT.md">Support</a>
+        <a href="SECURITY.md">Security</a>
+        <a href="ROADMAP.md">Roadmap</a>
+        <a href="https://discord.gg/SxeAbw4tG">Discord</a>
+      </div>
+    </footer>
+  </body>
+</html>

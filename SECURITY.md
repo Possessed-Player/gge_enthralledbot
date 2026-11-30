@@ -1,6 +1,6 @@
 # Security Policy
 
-GGE Bot users are responsible for protecting passwords, session data, browser profiles, notification credentials, and account details.
+EnthralledBot AIO users are responsible for protecting passwords, session data, browser profiles, notification credentials, and account details.
 
 ## Sensitive Data to Keep Private
 

@@ -1,4 +1,6 @@
-# GGE Bot
+# EnthralledBot AIO
+
+**AIO means All In One.**
 
 **A desktop browser automation companion for streamlined GGE gameplay.**
 
@@ -6,9 +8,9 @@
 
 # JOIN THE SERVER
 
-## DOWNLOAD GGE BOT FOR FREE
+## DOWNLOAD ENTHRALLED BOT AIO FOR FREE
 
-[![Download GGE Bot Free](https://img.shields.io/badge/DOWNLOAD%20GGE%20BOT-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
+[![Download EnthralledBot AIO Free](https://img.shields.io/badge/DOWNLOAD%20ENTHRALLED-BOT-AIO-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 
 Get the bot, setup help, updates, and community support.
 
@@ -17,9 +19,11 @@ Get the bot, setup help, updates, and community support.
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 [![Community](https://img.shields.io/badge/Community-Welcome-1F8B4C)](https://discord.gg/SxeAbw4tG)
 
-GGE Bot helps manage repetitive browser-game routines through a desktop control interface. It is designed to keep routine actions organized, reduce repetitive clicks, and give players more time to focus on strategy and castle management.
+EnthralledBot AIO helps manage repetitive browser-game routines through a desktop control interface. It is designed to keep routine actions organized, reduce repetitive clicks, and give players more time to focus on strategy and castle management.
 
-> This repository contains public-facing promotion and community material only. It does not contain GGE Bot source code or private configuration.
+**[Open the EnthralledBot AIO promotion page](index.html)**
+
+> This repository contains public-facing promotion and community material only. It does not contain EnthralledBot AIO source code or private configuration.
 
 ## Highlights
 
@@ -42,22 +46,23 @@ GGE Bot helps manage repetitive browser-game routines through a desktop control 
 
 ## Join the Community
 
-Download GGE Bot for free and get updates, setup help, feature support, and community access:
+Download EnthralledBot AIO for free and get updates, setup help, feature support, and community access:
 
 <div align="center">
 
-# [Join Discord - Download GGE Bot Free](https://discord.gg/SxeAbw4tG)
+# [Join Discord - Download EnthralledBot AIO Free](https://discord.gg/SxeAbw4tG)
 
 </div>
 
 ## Responsible Use
 
-Use GGE Bot only where automation is allowed by the game's Terms of Service, server rules, and applicable local rules. Automation can affect account access or in-game outcomes, and the user is responsible for account security and configuration choices.
+Use EnthralledBot AIO only where automation is allowed by the game's Terms of Service, server rules, and applicable local rules. Automation can affect account access or in-game outcomes, and the user is responsible for account security and configuration choices.
 
 Never share your account password, session cookies, browser profile data, payment information, Discord token, Telegram token, or notification webhook with other users or support staff.
 
 ## Repository Contents
 
+- `index.html` - GitHub Pages promotion page
 - `README.md` - Project overview
 - `FEATURES.md` - Public feature summary
 - `FAQ.md` - Common questions

@@ -1,12 +1,12 @@
 # Frequently Asked Questions
 
-## What is GGE Bot?
+## What is EnthralledBot AIO?
 
-GGE Bot is a desktop browser automation assistant for managing repetitive GGE gameplay routines. It provides profile controls, task automation, status reporting, and optional Discord or Telegram notifications.
+EnthralledBot AIO is a desktop browser automation assistant for managing repetitive GGE gameplay routines. It provides profile controls, task automation, status reporting, and optional Discord or Telegram notifications.
 
 ## Is this repository the bot software?
 
-No. This repository contains public-facing documentation and promotional material. It does not include GGE Bot source code or private configuration.
+No. This repository contains public-facing documentation and promotional material. It does not include EnthralledBot AIO source code or private configuration.
 
 ## Where can I get help?
 
@@ -14,11 +14,11 @@ Join the Discord community and ask in the appropriate support channel:
 
 **[https://discord.gg/SxeAbw4tG](https://discord.gg/SxeAbw4tG)**
 
-## Is GGE Bot available for every server or game version?
+## Is EnthralledBot AIO available for every server or game version?
 
 Compatibility may vary. Browser layouts, server rules, and game updates can affect automation behavior. Ask in Discord before using a new setup or reporting a feature as broken.
 
-## Does GGE Bot work automatically after installation?
+## Does EnthralledBot AIO work automatically after installation?
 
 Most routines require configuration and manual review. Profile settings, target selections, soldier preferences, and notification settings control behavior.
 
@@ -28,7 +28,7 @@ Yes, but remove account names, private profile links, tokens, session identifier
 
 ## Is it safe to use?
 
-No automation tool can guarantee that account access or in-game progress will remain unaffected. Use GGE Bot only where automation is permitted and keep account credentials private.
+No automation tool can guarantee that account access or in-game progress will remain unaffected. Use EnthralledBot AIO only where automation is permitted and keep account credentials private.
 
 ## How do I request a feature?
 

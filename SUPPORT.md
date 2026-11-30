@@ -2,14 +2,14 @@
 
 The Discord community is the primary place for setup help, status updates, feature discussions, and bug reports.
 
-**[Join GGE Bot Discord](https://discord.gg/SxeAbw4tG)**
+**[Join EnthralledBot AIO Discord](https://discord.gg/SxeAbw4tG)**
 
 ## Before Asking for Help
 
 Please prepare:
 
 - Your operating system and version
-- The GGE Bot version or build you are using
+- The EnthralledBot AIO version or build you are using
 - The affected profile or feature
 - The game server or region
 - Exact steps that reproduce the problem
