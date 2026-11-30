@@ -1,6 +1,5 @@
 # EnthralledBot AIO
 
-**AIO means All In One.**
 
 **A desktop browser automation companion for streamlined GGE gameplay.**
 
