@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://possessed-player.github.io/gge_enthralledbot/sitemap.xml

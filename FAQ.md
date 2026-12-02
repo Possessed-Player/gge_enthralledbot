@@ -1,4 +1,4 @@
-# Frequently Asked Questions
+# Goodgame Empire bot: Frequently Asked Questions
 
 ## What is EnthralledBot AIO?
 

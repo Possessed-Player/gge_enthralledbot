@@ -1,5 +1,6 @@
-# EnthralledBot AIO
+# Goodgame Empire bot: EnthralledBot AIO
 
+**AIO means All In One.**
 
 **A desktop browser automation companion for streamlined GGE gameplay.**
 
@@ -18,9 +19,11 @@ Get the bot, setup help, updates, and community support.
 [![Join the Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 [![Community](https://img.shields.io/badge/Community-Welcome-1F8B4C)](https://discord.gg/SxeAbw4tG)
 
-EnthralledBot AIO helps manage repetitive browser-game routines through a desktop control interface. It is designed to keep routine actions organized, reduce repetitive clicks, and give players more time to focus on strategy and castle management.
+EnthralledBot AIO is a Goodgame Empire bot and desktop browser automation assistant for managing repetitive GGE routines, profiles, attacks, and castle tasks. It is designed to keep routine actions organized, reduce repetitive clicks, and give players more time to focus on strategy and castle management.
 
 **[Open the EnthralledBot AIO promotion page](index.html)**
+
+> This repository contains public-facing promotion and community material only. It does not contain EnthralledBot AIO source code or private configuration.
 
 ## Highlights
 

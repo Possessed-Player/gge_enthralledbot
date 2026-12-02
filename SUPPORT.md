@@ -1,4 +1,4 @@
-# Support
+# Goodgame Empire bot: Support
 
 The Discord community is the primary place for setup help, status updates, feature discussions, and bug reports.
 

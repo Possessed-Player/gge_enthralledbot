@@ -1,4 +1,4 @@
-# EnthralledBot AIO Features
+# Goodgame Empire bot: EnthralledBot AIO Features
 
 EnthralledBot AIO is a browser automation and quality-of-life companion with a desktop interface for organizing repetitive game tasks.
 
