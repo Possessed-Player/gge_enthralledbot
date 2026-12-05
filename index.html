@@ -26,13 +26,21 @@
       property="og:url"
       content="https://possessed-player.github.io/gge_enthralledbot/"
     />
+    <meta
+      property="og:image"
+      content="https://possessed-player.github.io/gge_enthralledbot/assets/banner.png"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Goodgame Empire bot: EnthralledBot AIO" />
     <meta
       name="twitter:description"
       content="Goodgame Empire bot automation for profiles, attacks, daily tasks, castle routines, and alerts."
     />
-    <meta name="theme-color" content="#eeede3" />
+    <meta
+      name="twitter:image"
+      content="https://possessed-player.github.io/gge_enthralledbot/assets/banner.png"
+    />
+    <meta name="theme-color" content="#e9dcc2" />
     <title>Goodgame Empire bot: EnthralledBot AIO</title>
     <script type="application/ld+json">
       {
@@ -51,20 +59,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --ink: #111111;
-        --paper: #eeede3;
-        --card: #faf9f2;
-        --muted: #77756a;
-        --lime: #c8f31d;
-        --blue: #1f3bff;
-        --red: #ff4b2b;
-        --yellow: #ffd500;
+        --ink: #17140f;
+        --paper: #e9dcc2;
+        --cream: #fbf0d9;
+        --card: #fff8e8;
+        --sand: #f3e4c3;
+        --mute: #7a6f5c;
+        --orange: #ff6a2b;
+        --pink: #f6a6c8;
+        --teal: #62c1b1;
+        --blue: #7c9ce8;
+        --lime: #c6f432;
+        --green: #6fcb6f;
+        --red: #ef4a2b;
+        --yellow: #f8dc3d;
         --border: 2px solid var(--ink);
+        --shadow: 6px 6px 0 var(--ink);
+        --shadow-sm: 4px 4px 0 var(--ink);
+        --display: "Anton", Impact, "Arial Narrow", sans-serif;
+        --mono: "Space Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
       }
 
       * {
@@ -78,16 +96,20 @@
       body {
         min-width: 320px;
         margin: 0;
+        overflow-x: hidden;
         color: var(--ink);
         background:
-          radial-gradient(rgba(17, 17, 17, 0.13) 1px, transparent 1px),
+          radial-gradient(rgba(23, 20, 15, 0.15) 1px, transparent 1.2px),
           var(--paper);
-        background-size: 16px 16px;
-        font-family:
-          "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular,
-          Menlo, Consolas, monospace;
+        background-size: 14px 14px;
+        font-family: var(--mono);
         font-size: 13px;
-        line-height: 1.5;
+        line-height: 1.55;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
       }
 
       a {
@@ -103,13 +125,14 @@
 
       .skip-link {
         position: absolute;
-        top: -60px;
+        top: -64px;
         left: 12px;
         z-index: 100;
         border: var(--border);
         padding: 8px 12px;
         background: var(--lime);
-        font-weight: 800;
+        box-shadow: var(--shadow-sm);
+        font-weight: 700;
       }
 
       .skip-link:focus {
@@ -118,9 +141,9 @@
 
       .shell {
         width: 100%;
-        max-width: 1480px;
+        max-width: 1320px;
         margin: 0 auto;
-        padding: 24px 26px 70px;
+        padding: 0 26px;
       }
 
       .topbar {
@@ -129,55 +152,63 @@
         top: 0;
         display: flex;
         align-items: stretch;
-        min-height: 54px;
+        min-height: 58px;
         border-bottom: var(--border);
-        background: var(--card);
+        background: var(--sand);
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 12px;
-        min-width: 194px;
+        gap: 10px;
+        min-width: 238px;
         border-right: var(--border);
-        padding: 8px 16px;
-        font-family:
-          "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px;
-        font-weight: 800;
+        padding: 7px 16px;
+        background: var(--cream);
+        font-size: 11px;
+        font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
       }
 
-      .brand-mark {
-        width: 22px;
-        height: 22px;
-        flex: 0 0 auto;
-        background: var(--blue);
-        box-shadow: 4px 4px 0 var(--ink);
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--ink);
+      }
+
+      .brand strong {
+        margin-left: 5px;
+        border-radius: 999px;
+        padding: 2px 8px;
+        background: var(--ink);
+        color: var(--cream);
+        font-size: 9px;
       }
 
       .topnav {
         display: flex;
         align-items: stretch;
-        min-width: 0;
       }
 
       .nav-link {
         display: flex;
         align-items: center;
-        min-height: 54px;
+        min-height: 58px;
         border-right: var(--border);
-        padding: 0 20px;
-        font-size: 11px;
-        font-weight: 800;
+        padding: 0 18px;
+        font-size: 10px;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
       }
 
       .nav-link:hover,
       .nav-link.active {
-        background: var(--lime);
+        background: var(--orange);
       }
 
       .nav-link.active::before {
@@ -187,10 +218,12 @@
 
       .nav-link:nth-child(2)::before {
         content: "02_";
+        margin-right: 4px;
       }
 
       .nav-link:nth-child(3)::before {
         content: "03_";
+        margin-right: 4px;
       }
 
       .topbar-spacer {
@@ -200,107 +233,116 @@
       .discord-tab {
         display: flex;
         align-items: center;
-        min-height: 54px;
+        min-height: 58px;
         border-left: var(--border);
         padding: 0 18px;
-        background: var(--lime);
-        font-size: 11px;
-        font-weight: 800;
+        background: var(--orange);
+        font-size: 10px;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
       }
 
       .discord-tab:hover {
         background: var(--ink);
-        color: var(--lime);
+        color: var(--cream);
       }
 
       .hero {
         display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 32px;
-        align-items: end;
-        min-height: 430px;
-        padding: 64px 0 42px;
+        grid-template-columns: minmax(0, 0.92fr) minmax(430px, 1.08fr);
+        gap: 36px;
+        align-items: center;
+        min-height: 590px;
+        padding: 48px 0 52px;
       }
 
       .hero-copy {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
+        gap: 18px;
       }
 
-      .tag {
-        display: inline-block;
+      .tag,
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
         border: 2px solid var(--ink);
-        padding: 5px 9px;
+        border-radius: 999px;
+        padding: 3px 10px;
         background: var(--ink);
-        color: var(--lime);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
+        color: var(--cream);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
         text-transform: uppercase;
       }
 
+      .tag.orange,
+      .kicker.orange {
+        background: var(--orange);
+        color: var(--ink);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3,
       .display {
-        font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+        font-family: var(--display);
         font-weight: 400;
-        line-height: 0.92;
-        letter-spacing: 0.01em;
         text-transform: uppercase;
       }
 
       h1 {
         max-width: 780px;
-        margin: 0;
-        font-size: clamp(56px, 8.5vw, 118px);
+        margin-bottom: 0;
+        font-size: clamp(62px, 7.2vw, 112px);
+        line-height: 0.88;
+        letter-spacing: 0.01em;
       }
 
-      .h1-row {
-        display: flex;
-        align-items: flex-end;
-      }
-
-      .cursor {
-        width: 0.42em;
-        height: 0.13em;
-        margin: 0 0 0.09em 0.1em;
-        background: var(--blue);
-        animation: blink 1s steps(2) infinite;
-      }
-
-      @keyframes blink {
-        50% {
-          opacity: 0;
-        }
+      h1 span {
+        color: var(--orange);
+        -webkit-text-stroke: 1.5px var(--ink);
+        text-shadow: 4px 4px 0 var(--ink);
       }
 
       .lead {
-        max-width: 58ch;
+        max-width: 52ch;
         margin: 0;
         font-size: 14px;
-        line-height: 1.6;
+        line-height: 1.7;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 2px;
+        margin-top: 4px;
       }
 
       .console-button {
         display: inline-flex;
-        min-height: 38px;
+        min-height: 40px;
         align-items: center;
         justify-content: center;
         border: var(--border);
+        border-radius: 10px;
         padding: 8px 14px;
         background: var(--card);
-        box-shadow: 3px 3px 0 var(--ink);
-        font-size: 12px;
-        font-weight: 800;
+        box-shadow: var(--shadow-sm);
+        font-size: 11px;
+        font-weight: 700;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         transition:
@@ -310,76 +352,240 @@
       }
 
       .console-button:hover {
-        background: var(--lime);
+        background: var(--sand);
       }
 
       .console-button:active {
-        transform: translate(3px, 3px);
+        transform: translate(4px, 4px);
         box-shadow: none;
       }
 
       .console-button.primary {
-        background: var(--lime);
+        background: var(--orange);
       }
 
       .console-button.primary:hover {
-        background: #d9ff3a;
+        background: #ff8350;
       }
 
-      .console-button.discord {
-        background: var(--blue);
-        color: white;
-      }
-
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2px;
-        border: var(--border);
+      .console-button.dark {
         background: var(--ink);
-        box-shadow: 6px 6px 0 var(--ink);
+        color: var(--cream);
       }
 
-      .stat {
-        position: relative;
-        min-height: 138px;
+      .hero-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .chip,
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 3px 10px;
         background: var(--card);
-        padding: 12px 16px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
-      .stat .arr {
+      .status-chip.green {
+        background: var(--green);
+      }
+
+      .status-chip.yellow {
+        background: var(--yellow);
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 470px;
+      }
+
+      .game-window,
+      .gui-window,
+      .console-window,
+      .game-card,
+      .feature-card,
+      .rule-card,
+      .cta {
+        border: var(--border);
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .game-window {
         position: absolute;
-        top: 10px;
-        right: 12px;
-        font-size: 14px;
-        font-weight: 800;
+        top: 8px;
+        right: 28px;
+        left: 0;
+        height: 345px;
+        overflow: hidden;
+        border-radius: 16px;
+        transform: rotate(-1deg);
       }
 
-      .stat .k {
-        display: block;
-        color: var(--muted);
+      .window-bar {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border-bottom: var(--border);
+        padding: 7px 12px;
+        background: var(--sand);
         font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
-      .stat .v {
+      .window-bar.dark {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .window-bar.orange {
+        background: var(--orange);
+      }
+
+      .game-window img {
+        width: 100%;
+        height: calc(100% - 42px);
+        object-fit: cover;
+      }
+
+      .game-window .live-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .game-window .live-dot::before {
+        width: 8px;
+        height: 8px;
+        content: "";
+        border: 1px solid var(--ink);
+        border-radius: 50%;
+        background: var(--green);
+      }
+
+      .gui-window {
+        position: absolute;
+        right: -8px;
+        bottom: 0;
+        z-index: 3;
+        width: 72%;
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--cream);
+        transform: rotate(1deg);
+      }
+
+      .gui-window img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .app-seal {
+        position: absolute;
+        top: -18px;
+        right: 2px;
+        z-index: 4;
+        width: 76px;
+        height: 76px;
+        border: 3px solid var(--ink);
+        border-radius: 50%;
+        background: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .app-seal img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0 0 18px;
+      }
+
+      .metric {
+        position: relative;
+        min-height: 116px;
+        border: var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        background: var(--card);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .metric:nth-child(1) {
+        background: var(--pink);
+      }
+
+      .metric:nth-child(2) {
+        background: var(--yellow);
+      }
+
+      .metric:nth-child(3) {
+        background: var(--teal);
+      }
+
+      .metric:nth-child(4) {
+        background: var(--blue);
+      }
+
+      .metric .arrow {
+        position: absolute;
+        top: 9px;
+        right: 10px;
+        display: grid;
+        width: 22px;
+        height: 22px;
+        place-items: center;
+        border: 2px solid var(--ink);
+        border-radius: 50%;
+        background: var(--card);
+      }
+
+      .metric .k {
         display: block;
-        margin: 12px 0 4px;
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 40px;
-        line-height: 1;
+        padding-right: 24px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
-      .stat .s {
-        color: var(--muted);
-        font-size: 10px;
+      .metric .v {
+        display: block;
+        margin-top: 12px;
+        font-family: var(--display);
+        font-size: 38px;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .metric .s {
+        display: block;
+        margin-top: 7px;
+        font-size: 9px;
       }
 
       .section {
-        padding: 68px 0 24px;
+        padding: 64px 0 20px;
       }
 
       .section-heading {
@@ -387,88 +593,104 @@
         align-items: center;
         gap: 12px;
         margin-bottom: 18px;
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 11px;
+        font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
 
       .section-heading::after {
-        content: "";
         flex: 1;
+        content: "";
         border-top: 2px dotted var(--ink);
       }
 
       .feature-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
-      }
-
-      .feature-card,
-      .profile-card,
-      .rule-card,
-      .window,
-      .cta {
-        border: var(--border);
-        background: var(--card);
-        box-shadow: 6px 6px 0 var(--ink);
+        gap: 20px;
       }
 
       .feature-card {
-        min-height: 230px;
-        padding: 16px;
+        min-width: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        transition:
+          transform 100ms ease,
+          box-shadow 100ms ease;
       }
 
       .feature-card:hover,
-      .profile-card:hover,
+      .game-card:hover,
       .rule-card:hover {
         transform: translate(-2px, -2px);
         box-shadow: 8px 8px 0 var(--ink);
       }
 
-      .feature-top,
-      .profile-top,
-      .window-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
+      .feature-media {
+        position: relative;
+        height: 178px;
+        overflow: hidden;
+        border-bottom: var(--border);
+        background: var(--sand);
+      }
+
+      .feature-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .feature-media.gui {
+        background: var(--cream);
+      }
+
+      .feature-media.gui img {
+        object-position: top;
+      }
+
+      .feature-tag {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 3px 8px;
+        background: var(--card);
+        box-shadow: 2px 2px 0 var(--ink);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .feature-body {
+        min-height: 196px;
+        padding: 14px 16px 16px;
       }
 
       .feature-top {
-        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
       }
 
-      .pill {
-        display: inline-block;
-        min-width: 0;
-        border: var(--border);
-        border-radius: 999px;
-        padding: 2px 8px;
-        background: white;
-        text-align: center;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-      }
-
-      .feature-number,
-      .profile-number {
+      .feature-number {
         display: inline-grid;
-        min-width: 48px;
-        height: 34px;
+        min-width: 44px;
+        height: 32px;
         place-items: center;
-        border: var(--border);
-        background: var(--lime);
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 18px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--orange);
+        font-family: var(--display);
+        font-size: 16px;
       }
 
       .feature-card:nth-child(2) .feature-number,
       .feature-card:nth-child(5) .feature-number {
         background: var(--blue);
-        color: white;
       }
 
       .feature-card:nth-child(3) .feature-number,
@@ -476,230 +698,256 @@
         background: var(--yellow);
       }
 
-      .feature-card h2,
-      .feature-card h3 {
-        margin: 42px 0 8px;
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 31px;
-        font-weight: 400;
-        line-height: 1;
+      .pill {
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 2px 8px;
+        background: var(--cream);
+        text-align: center;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
       }
 
-      .feature-card p,
-      .rule-card p,
-      .profile-card p,
-      .cta p {
-        color: var(--muted);
-        font-size: 12px;
+      .feature-card h3 {
+        margin: 22px 0 8px;
+        font-size: 30px;
+        line-height: 0.95;
       }
 
       .feature-card p {
         margin: 0;
+        color: var(--mute);
+        font-size: 11px;
       }
 
-      .console-grid {
+      .console-showcase {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-        gap: 24px;
+        grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
+        gap: 20px;
         align-items: stretch;
       }
 
-      .window {
+      .console-window {
         min-width: 0;
+        overflow: hidden;
+        border-radius: 16px;
       }
 
-      .window-bar {
-        min-height: 44px;
-        border-bottom: var(--border);
-        padding: 5px 12px;
-        background: var(--ink);
-        color: var(--lime);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
+      .console-window img {
+        width: 100%;
+        max-height: 470px;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top;
       }
 
-      .window-bar.blue {
-        background: var(--blue);
-        color: white;
-      }
-
-      .console-log {
-        min-height: 298px;
-        margin: 0;
-        padding: 16px;
-        color: #e8e6da;
-        background: var(--ink);
-        font: 12px/1.75 "JetBrains Mono", monospace;
-      }
-
-      .console-log .lime {
-        color: var(--lime);
-      }
-
-      .console-log .yellow {
-        color: var(--yellow);
-      }
-
-      .console-log .red {
-        color: var(--red);
-        font-weight: 800;
-      }
-
-      .console-log .blue {
-        color: #7e8fff;
-      }
-
-      .profile-card {
-        position: relative;
-        min-height: 298px;
-        padding: 16px;
-      }
-
-      .profile-card.live::before {
-        position: absolute;
-        top: 0;
-        right: 0;
-        left: 0;
-        height: 8px;
-        content: "";
-        border-bottom: var(--border);
-        background: var(--lime);
-      }
-
-      .profile-card.live {
-        padding-top: 22px;
-      }
-
-      .profile-status {
-        display: inline-block;
-        min-width: 76px;
-        border: var(--border);
-        padding: 2px 8px;
-        background: var(--lime);
-        text-align: center;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-      }
-
-      .profile-status::before {
-        content: "●";
-        margin-right: 6px;
-      }
-
-      .profile-card h3 {
-        margin: 18px 0 2px;
-        font-family: "Anton", Impact, sans-serif;
-        font-size: 36px;
-        font-weight: 400;
-        line-height: 1;
-        text-transform: uppercase;
-      }
-
-      .profile-card p {
-        margin: 0 0 16px;
-      }
-
-      .chips {
+      .console-copy {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        flex-direction: column;
+        gap: 14px;
+        border: var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        background: var(--card);
+        box-shadow: var(--shadow);
       }
 
-      .chip {
-        border: var(--border);
-        border-radius: 999px;
-        padding: 2px 10px;
-        background: white;
+      .console-copy h2 {
+        margin: 2px 0 0;
+        font-size: clamp(42px, 5vw, 64px);
+        line-height: 0.92;
+      }
+
+      .console-copy p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 11px;
+      }
+
+      .console-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .console-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border-bottom: 2px dotted var(--ink);
+        padding: 7px 0;
         font-size: 10px;
-        font-weight: 800;
+        font-weight: 700;
       }
 
-      .progress {
-        height: 14px;
-        margin: 18px 0 8px;
-        border: var(--border);
-        background: white;
+      .console-row:last-child {
+        border-bottom: 0;
       }
 
-      .progress-fill {
-        width: 68%;
-        height: 100%;
-        border-right: var(--border);
+      .console-row .box {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
         background: var(--lime);
+      }
+
+      .console-row:nth-child(2) .box {
+        background: var(--yellow);
+      }
+
+      .console-row:nth-child(3) .box {
+        background: var(--pink);
+      }
+
+      .mini-load {
+        margin-top: auto;
+        overflow: hidden;
+        border: var(--border);
+        border-radius: 12px;
+        background: var(--cream);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .mini-load img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      .game-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .game-card {
+        position: relative;
+        min-height: 250px;
+        overflow: hidden;
+        border-radius: 16px;
+        transition:
+          transform 100ms ease,
+          box-shadow 100ms ease;
+      }
+
+      .game-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .game-card:nth-child(2) img {
+        object-position: center 45%;
+      }
+
+      .game-card figcaption {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        left: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        border: 2px solid var(--ink);
+        border-radius: 10px;
+        padding: 8px 10px;
+        background: var(--cream);
+        box-shadow: 3px 3px 0 var(--ink);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .game-card figcaption span:last-child {
+        border-radius: 999px;
+        padding: 2px 7px;
+        background: var(--orange);
       }
 
       .rule-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
+        gap: 20px;
       }
 
       .rule-card {
         min-height: 190px;
+        border-radius: 16px;
         padding: 18px;
       }
 
       .rule-card:first-child {
         background:
-          linear-gradient(
-            rgba(17, 17, 17, 0.05) 1px,
-            transparent 1px
-          ),
-          linear-gradient(
-            90deg,
-            rgba(17, 17, 17, 0.05) 1px,
-            transparent 1px
-          ),
+          linear-gradient(rgba(23, 20, 15, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 20, 15, 0.06) 1px, transparent 1px),
           var(--yellow);
         background-size: 16px 16px;
       }
 
+      .rule-card:last-child {
+        background: var(--pink);
+      }
+
       .rule-card h2 {
         max-width: 18ch;
-        margin: 30px 0 10px;
-        font-family: "Anton", Impact, sans-serif;
+        margin: 26px 0 10px;
         font-size: 38px;
-        font-weight: 400;
-        line-height: 1;
-        text-transform: uppercase;
+        line-height: 0.95;
       }
 
       .rule-card p {
         max-width: 58ch;
         margin: 0;
-        color: var(--ink);
+        font-size: 11px;
       }
 
       .cta {
-        margin: 68px 0 0;
-        padding: 54px 28px;
-        background: var(--lime);
-        text-align: center;
+        display: grid;
+        grid-template-columns: minmax(0, 1.24fr) minmax(300px, 0.76fr);
+        overflow: hidden;
+        margin: 64px 0 24px;
+        border-radius: 16px;
       }
 
-      .cta h2 {
-        max-width: 18ch;
-        margin: 0 auto 14px;
-        font-family: "Anton", Impact, sans-serif;
-        font-size: clamp(48px, 7vw, 92px);
-        font-weight: 400;
-        line-height: 0.95;
-        text-transform: uppercase;
+      .cta-art {
+        min-height: 330px;
+        border-right: var(--border);
+        background: var(--ink);
       }
 
-      .cta p {
-        max-width: 670px;
-        margin: 0 auto 24px;
-        color: var(--ink);
+      .cta-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
-      .cta .actions {
+      .cta-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
         justify-content: center;
-        margin-top: 0;
+        gap: 16px;
+        padding: 28px;
+        background: var(--lime);
+      }
+
+      .cta-copy h2 {
+        max-width: 12ch;
+        margin: 0;
+        font-size: clamp(44px, 5.5vw, 72px);
+        line-height: 0.92;
+      }
+
+      .cta-copy p {
+        max-width: 48ch;
+        margin: 0;
+        font-size: 11px;
       }
 
       footer {
@@ -709,8 +957,8 @@
         gap: 20px;
         min-height: 90px;
         border-top: var(--border);
-        color: var(--muted);
-        font-size: 11px;
+        color: var(--mute);
+        font-size: 10px;
       }
 
       .footer-links {
@@ -722,31 +970,42 @@
       .footer-links a:hover {
         color: var(--ink);
         text-decoration: underline;
+        text-underline-offset: 4px;
       }
 
-      @media (max-width: 960px) {
+      @media (max-width: 1050px) {
+        .brand {
+          min-width: 210px;
+        }
+
         .hero {
           grid-template-columns: 1fr;
+          min-height: auto;
+          padding-top: 52px;
         }
 
-        .feature-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .hero-copy {
+          max-width: 760px;
         }
 
-        .console-grid {
+        .hero-visual {
+          min-height: 500px;
+        }
+
+        .game-window {
+          right: 60px;
+        }
+
+        .gui-window {
+          width: 62%;
+        }
+
+        .console-showcase {
           grid-template-columns: 1fr;
-        }
-
-        .topnav .nav-link:nth-child(3) {
-          display: none;
         }
       }
 
-      @media (max-width: 640px) {
-        .shell {
-          padding: 16px 14px 48px;
-        }
-
+      @media (max-width: 820px) {
         .topbar {
           flex-wrap: wrap;
         }
@@ -770,62 +1029,135 @@
           font-size: 9px;
         }
 
-        .topnav .nav-link:nth-child(2),
-        .topnav .nav-link:nth-child(3) {
-          display: flex;
-        }
-
         .topbar-spacer {
           display: none;
         }
 
         .discord-tab {
-          min-height: 54px;
-          font-size: 9px;
+          min-height: 58px;
         }
 
-        .hero {
-          min-height: auto;
-          padding: 44px 0 34px;
-        }
-
-        h1 {
-          font-size: clamp(52px, 16vw, 78px);
-        }
-
-        .stats {
+        .metric-strip {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .stat {
-          min-height: 112px;
+        .feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .stat .v {
-          font-size: 32px;
+        .game-gallery {
+          grid-template-columns: 1fr;
+        }
+
+        .game-card img {
+          height: 300px;
+        }
+
+        .rule-grid,
+        .cta {
+          grid-template-columns: 1fr;
+        }
+
+        .cta-art {
+          min-height: 260px;
+          border-right: 0;
+          border-bottom: var(--border);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .shell {
+          padding: 0 14px;
+        }
+
+        .brand {
+          max-width: calc(100% - 112px);
+          font-size: 9px;
+        }
+
+        .brand img {
+          width: 34px;
+          height: 34px;
+        }
+
+        .brand strong {
+          display: none;
+        }
+
+        .discord-tab {
+          padding: 0 10px;
+          font-size: 8px;
+        }
+
+        .topnav .nav-link {
+          font-size: 8px;
+        }
+
+        .nav-link:nth-child(3) {
+          display: none;
+        }
+
+        .hero {
+          gap: 26px;
+          padding: 38px 0 42px;
+        }
+
+        h1 {
+          font-size: clamp(52px, 16vw, 74px);
+        }
+
+        .lead {
+          font-size: 12px;
+        }
+
+        .hero-visual {
+          min-height: 390px;
+        }
+
+        .game-window {
+          right: 8px;
+          left: 0;
+          height: 260px;
+        }
+
+        .gui-window {
+          right: -2px;
+          width: 82%;
+        }
+
+        .app-seal {
+          width: 58px;
+          height: 58px;
+        }
+
+        .metric-strip,
+        .feature-grid,
+        .rule-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metric {
+          min-height: 104px;
         }
 
         .section {
           padding-top: 48px;
         }
 
-        .feature-grid,
-        .rule-grid {
-          grid-template-columns: 1fr;
+        .feature-media {
+          height: 210px;
         }
 
-        .feature-card {
-          min-height: 210px;
+        .console-copy h2 {
+          font-size: 44px;
         }
 
-        .feature-card h2,
-        .feature-card h3 {
-          margin-top: 32px;
+        .console-window img {
+          max-height: 300px;
         }
 
-        .console-log {
-          min-height: 260px;
-          font-size: 11px;
+        .game-card img {
+          height: 230px;
         }
 
         .rule-card h2 {
@@ -834,14 +1166,21 @@
 
         .cta {
           margin-top: 48px;
-          padding: 44px 18px;
+        }
+
+        .cta-art {
+          min-height: 210px;
+        }
+
+        .cta-copy {
+          padding: 22px 18px;
         }
 
         footer {
           align-items: flex-start;
           flex-direction: column;
           justify-content: center;
-          padding: 20px 0;
+          padding: 18px 0;
         }
       }
 
@@ -850,13 +1189,9 @@
           scroll-behavior: auto;
         }
 
-        .cursor {
-          animation: none;
-        }
-
         .console-button,
         .feature-card,
-        .profile-card,
+        .game-card,
         .rule-card {
           transition: none;
         }
@@ -867,9 +1202,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="topbar" aria-label="Primary navigation">
-      <a class="brand" href="/" aria-label="Goodgame Empire bot: EnthralledBot AIO home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>GOODGAME EMPIRE BOT / AIO</span>
+      <a class="brand" href="./" aria-label="Goodgame Empire bot: EnthralledBot AIO home">
+        <img src="assets/app-icon.png" alt="" />
+        <span>Goodgame Empire Bot / AIO <strong>GGE</strong></span>
       </a>
       <nav class="topnav" aria-label="Page sections">
         <a class="nav-link active" href="#overview">Overview</a>
@@ -877,58 +1212,87 @@
         <a class="nav-link" href="#automation">Console</a>
       </nav>
       <span class="topbar-spacer" aria-hidden="true"></span>
-      <a class="discord-tab" href="https://discord.gg/SxeAbw4tG">Discord</a>
+      <a class="discord-tab" href="https://discord.gg/SxeAbw4tG">Join Discord</a>
     </header>
 
     <main id="main" class="shell">
       <section class="hero" id="overview" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="tag">AUTOMATION CONSOLE</span>
-          <div class="h1-row">
-            <h1 class="display" id="hero-title">
-              GOODGAME EMPIRE BOT: ENTHRALLED BOT AIO
-            </h1>
-            <span class="cursor" aria-hidden="true"></span>
-          </div>
+          <span class="tag orange">Desktop GGE automation console</span>
+          <h1 id="hero-title">
+            CONTROL THE
+            <span>WHOLE EMPIRE.</span>
+          </h1>
           <p class="lead">
-            EnthralledBot AIO is a Goodgame Empire bot and desktop automation
-            console for profiles, attacks, daily routines, castle tasks, and
-            account notifications.
+            EnthralledBot AIO brings profiles, attacks, castle routines, alerts,
+            and live status together in one desktop control center.
           </p>
           <div class="actions">
-            <a
-              class="console-button primary"
-              href="https://discord.gg/SxeAbw4tG"
-            >
-              [ + DOWNLOAD AIO ]
+            <a class="console-button primary" href="https://discord.gg/SxeAbw4tG">
+              [ + Download AIO ]
             </a>
-            <a class="console-button" href="FEATURES.md">[ VIEW FEATURES ]</a>
+            <a class="console-button" href="FEATURES.md">[ View features ]</a>
+          </div>
+          <div class="hero-status" aria-label="Software highlights">
+            <span class="status-chip green">Multi-profile</span>
+            <span class="status-chip yellow">Automation ready</span>
+            <span class="chip">Windows desktop</span>
           </div>
         </div>
 
-        <div class="stats" aria-label="Bot capabilities">
-          <div class="stat">
-            <span class="arr" aria-hidden="true">↗</span>
-            <span class="k">PROFILES</span>
-            <span class="v">MULTI</span>
+        <div class="hero-visual" aria-label="Goodgame Empire and console preview">
+          <div class="game-window">
+            <div class="window-bar dark">
+              <span>GOODGAME EMPIRE // LIVE MAP</span>
+              <span class="live-dot">ONLINE</span>
+            </div>
+            <img
+              src="assets/game-map.jpg"
+              alt="Goodgame Empire castle map and world view"
+            />
+          </div>
+
+          <div class="gui-window">
+            <div class="window-bar orange">
+              <span>PROFILE HUD</span>
+              <span>READY</span>
+            </div>
+            <img
+              src="assets/gui-profile.png"
+              alt="EnthralledBot profile HUD interface"
+            />
+          </div>
+
+          <div class="app-seal" aria-hidden="true">
+            <img src="assets/bot-icon.png" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Bot capabilities">
+        <div class="metric-strip">
+          <div class="metric">
+            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="k">Profiles</span>
+            <span class="v">Multi</span>
             <span class="s">managed together</span>
           </div>
-          <div class="stat">
-            <span class="arr" aria-hidden="true">↗</span>
-            <span class="k">TARGETS</span>
-            <span class="v">SMART</span>
+          <div class="metric">
+            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="k">Targets</span>
+            <span class="v">Smart</span>
             <span class="s">configurable filters</span>
           </div>
-          <div class="stat">
-            <span class="arr" aria-hidden="true">↗</span>
-            <span class="k">ROUTINES</span>
+          <div class="metric">
+            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="k">Routines</span>
             <span class="v">AIO</span>
             <span class="s">one control console</span>
           </div>
-          <div class="stat">
-            <span class="arr" aria-hidden="true">↗</span>
-            <span class="k">ALERTS</span>
-            <span class="v">LIVE</span>
+          <div class="metric">
+            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="k">Alerts</span>
+            <span class="v">Live</span>
             <span class="s">Discord / Telegram</span>
           </div>
         </div>
@@ -936,125 +1300,228 @@
 
       <section class="section" id="features" aria-labelledby="features-title">
         <h2 class="section-heading" id="features-title">
-          GOODGAME EMPIRE BOT SYSTEM MODULES
+          EnthralledBot system modules
         </h2>
         <div class="feature-grid">
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">01</span>
-              <span class="pill">PROFILE CONTROL</span>
+            <div class="feature-media gui">
+              <img
+                src="assets/gui-profile.png"
+                alt="EnthralledBot profile management screen"
+              />
+              <span class="feature-tag">Profile control</span>
             </div>
-            <h3>Multi-Profile</h3>
-            <p>
-              Create, rename, start, stop, restart, and monitor separate game
-              profiles from one desktop console.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">01</span>
+                <span class="pill">Workspace</span>
+              </div>
+              <h3>Multi-Profile</h3>
+              <p>
+                Create, rename, start, stop, restart, and monitor separate game
+                profiles from one desktop console.
+              </p>
+            </div>
           </article>
+
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">02</span>
-              <span class="pill">ATTACK SETTINGS</span>
+            <div class="feature-media">
+              <img
+                src="assets/game-army.jpg"
+                alt="Goodgame Empire military formation screen"
+              />
+              <span class="feature-tag">Attack settings</span>
             </div>
-            <h3>Target Automation</h3>
-            <p>
-              Configure target filters, castle and unit-name matches, and
-              preferred soldiers for active attack routines.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">02</span>
+                <span class="pill">Targets</span>
+              </div>
+              <h3>Target Automation</h3>
+              <p>
+                Configure castle and unit-name matches, target preferences,
+                soldier settings, and attack filters.
+              </p>
+            </div>
           </article>
+
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">03</span>
-              <span class="pill">DAILY TASKS</span>
+            <div class="feature-media">
+              <img
+                src="assets/game-building.jpg"
+                alt="Goodgame Empire building and recruitment interface"
+              />
+              <span class="feature-tag">Castle tasks</span>
             </div>
-            <h3>Castle Routines</h3>
-            <p>
-              Organize mining, rewards, building, research, training, quests,
-              events, and alliance routines.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">03</span>
+                <span class="pill">Daily tasks</span>
+              </div>
+              <h3>Castle Routines</h3>
+              <p>
+                Organize mining, rewards, building, research, training, quests,
+                events, and alliance routines.
+              </p>
+            </div>
           </article>
+
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">04</span>
-              <span class="pill">NOTIFICATIONS</span>
+            <div class="feature-media">
+              <img
+                src="assets/game-inventory.jpg"
+                alt="Goodgame Empire inventory and research interface"
+              />
+              <span class="feature-tag">Notifications</span>
             </div>
-            <h3>Live Alerts</h3>
-            <p>
-              Receive Discord or Telegram updates for configured victories,
-              defeats, storage, and battle-resource events.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">04</span>
+                <span class="pill">Live alerts</span>
+              </div>
+              <h3>Instant Updates</h3>
+              <p>
+                Receive Discord or Telegram updates for configured battles,
+                storage changes, rewards, and in-game events.
+              </p>
+            </div>
           </article>
+
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">05</span>
-              <span class="pill">INTERFACE</span>
+            <div class="feature-media gui">
+              <img
+                src="assets/gui-loading.png"
+                alt="EnthralledBot loading and profile interception screen"
+              />
+              <span class="feature-tag">Desktop status</span>
             </div>
-            <h3>Desktop Status</h3>
-            <p>
-              Follow profile state and activity logs in a compact interface built
-              for long-running desktop use.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">05</span>
+                <span class="pill">Interface</span>
+              </div>
+              <h3>Clear Status</h3>
+              <p>
+                Follow profile state, run progress, and activity logs in a
+                compact interface built for long-running desktop use.
+              </p>
+            </div>
           </article>
+
           <article class="feature-card">
-            <div class="feature-top">
-              <span class="feature-number">06</span>
-              <span class="pill">CONTROL</span>
+            <div class="feature-media">
+              <img
+                src="assets/game-world.jpg"
+                alt="Goodgame Empire world map screen"
+              />
+              <span class="feature-tag">Full control</span>
             </div>
-            <h3>Pause and Stop</h3>
-            <p>
-              Keep destructive, paid, and high-impact actions visible and
-              controlled by clear start and stop states.
-            </p>
+            <div class="feature-body">
+              <div class="feature-top">
+                <span class="feature-number">06</span>
+                <span class="pill">Control</span>
+              </div>
+              <h3>Pause and Stop</h3>
+              <p>
+                Keep paid and high-impact actions visible, controlled, and
+                easy to stop with clear active states.
+              </p>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="section" id="automation" aria-labelledby="automation-title">
         <h2 class="section-heading" id="automation-title">
-          GOODGAME EMPIRE BOT CONSOLE PREVIEW
+          Console preview
         </h2>
-        <div class="console-grid">
-          <div class="window" aria-label="Automation status log preview">
-            <div class="window-bar blue">
-              <span>STATUS.LOG</span>
-              <span>[ COPY ]</span>
+        <div class="console-showcase">
+          <div class="console-window">
+            <div class="window-bar dark">
+              <span>ENTHRALLED BOT // PROFILE HUD</span>
+              <span>RUNNING</span>
             </div>
-            <pre class="console-log"><code>[system] <span class="lime">Profile console ready.</span>
-[09:35:12] Loading selected profile...
-[09:35:14] <span class="blue">Target filters configured.</span>
-[09:35:16] <span class="lime">Daily routines active.</span>
-[09:35:19] Checking castle activity...
-[09:35:21] <span class="yellow">Waiting for next scheduled task.</span>
-[09:35:24] <span class="lime">Automation status: RUNNING</span></code></pre>
+            <img
+              src="assets/gui-profile.png"
+              alt="EnthralledBot profile HUD with resource and status panels"
+            />
           </div>
 
-          <article class="profile-card live" aria-label="Example profile card">
-            <div class="profile-top">
-              <span class="profile-number">01</span>
-              <span class="profile-status">RUNNING</span>
+          <article class="console-copy">
+            <span class="kicker orange">One window. Every routine.</span>
+            <h2>YOUR EMPIRE, AT A GLANCE.</h2>
+            <p>
+              Switch profiles and watch automation activity from a desktop GUI
+              designed around the game. Status, tasks, targets, alerts, and
+              controls stay close at hand.
+            </p>
+            <div class="console-list" aria-label="Console modules">
+              <div class="console-row">
+                <span class="box" aria-hidden="true"></span>
+                Profile state and run progress
+              </div>
+              <div class="console-row">
+                <span class="box" aria-hidden="true"></span>
+                Attack and mini-task controls
+              </div>
+              <div class="console-row">
+                <span class="box" aria-hidden="true"></span>
+                Live resource and alert status
+              </div>
             </div>
-            <h3>Main Castle</h3>
-            <p>GGE automation profile</p>
-            <div class="chips">
-              <span class="chip">3 MINI-TASKS</span>
-              <span class="chip">1 TARGET</span>
-              <span class="chip">SILENT</span>
-            </div>
-            <div class="progress" aria-label="Automation progress">
-              <div class="progress-fill"></div>
-            </div>
-            <div class="actions">
-              <span class="console-button primary">[ ▶ RUNNING ]</span>
-              <span class="console-button">[ ■ STOP ]</span>
+            <div class="mini-load">
+              <img
+                src="assets/gui-loading.png"
+                alt="EnthralledBot profile loading screen"
+              />
             </div>
           </article>
         </div>
       </section>
 
+      <section class="section" aria-labelledby="game-title">
+        <h2 class="section-heading" id="game-title">
+          Built for Goodgame Empire
+        </h2>
+        <div class="game-gallery">
+          <figure class="game-card">
+            <img
+              src="assets/game-world.jpg"
+              alt="Goodgame Empire world and resource map"
+            />
+            <figcaption>
+              <span>World map</span>
+              <span>Explore</span>
+            </figcaption>
+          </figure>
+          <figure class="game-card">
+            <img
+              src="assets/game-army.jpg"
+              alt="Goodgame Empire military formation interface"
+            />
+            <figcaption>
+              <span>Army formations</span>
+              <span>Attack</span>
+            </figcaption>
+          </figure>
+          <figure class="game-card">
+            <img
+              src="assets/game-inventory.jpg"
+              alt="Goodgame Empire crafting and inventory interface"
+            />
+            <figcaption>
+              <span>Inventory</span>
+              <span>Craft</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="rules-title">
-        <h2 class="section-heading" id="rules-title">OPERATING RULES</h2>
+        <h2 class="section-heading" id="rules-title">Operating rules</h2>
         <div class="rule-grid">
           <article class="rule-card">
-            <span class="tag">01 / RESPONSIBLE USE</span>
+            <span class="tag orange">01 / Responsible use</span>
             <h2>Follow server rules.</h2>
             <p>
               Use automation only where allowed by the game's Terms of Service,
@@ -1062,7 +1529,7 @@
             </p>
           </article>
           <article class="rule-card">
-            <span class="tag">02 / ACCOUNT SECURITY</span>
+            <span class="tag">02 / Account security</span>
             <h2>Never share secrets.</h2>
             <p>
               Protect passwords, session cookies, browser profiles, tokens,
@@ -1073,19 +1540,25 @@
       </section>
 
       <section class="cta" aria-labelledby="cta-title">
-        <h2 id="cta-title">GET THE GOODGAME EMPIRE BOT.</h2>
-        <p>
-          Get setup help, feature updates, support, and community access for
-          EnthralledBot AIO.
-        </p>
-        <div class="actions">
-          <a
-            class="console-button discord"
-            href="https://discord.gg/SxeAbw4tG"
-          >
-            [ JOIN DISCORD ]
-          </a>
-          <a class="console-button" href="FAQ.md">[ READ FAQ ]</a>
+        <div class="cta-art">
+          <img
+            src="assets/banner.png"
+            alt="EnthralledBot AIO medieval castle banner"
+          />
+        </div>
+        <div class="cta-copy">
+          <span class="tag">Join the community</span>
+          <h2 id="cta-title">READY TO RULE YOUR CASTLE?</h2>
+          <p>
+            Get setup help, feature updates, support, and community access for
+            EnthralledBot AIO.
+          </p>
+          <div class="actions">
+            <a class="console-button dark" href="https://discord.gg/SxeAbw4tG">
+              [ Join Discord ]
+            </a>
+            <a class="console-button" href="FAQ.md">[ Read FAQ ]</a>
+          </div>
         </div>
       </section>
     </main>
