@@ -12,6 +12,8 @@
 
 [![Download EnthralledBot AIO Free](https://img.shields.io/badge/DOWNLOAD_ENTHRALLED_BOT_AIO-FREE-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/SxeAbw4tG)
 
+[Website](https://possessed-player.github.io/gge_enthralledbot/)
+
 Get the bot, setup help, updates, and community support.
 
 </div>
